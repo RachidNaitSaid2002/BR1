@@ -91,7 +91,7 @@ def Train_Model(data,Models):
 
 def Final_result(data):
     results = Train_Model(data, Models)
-    ax = results.plot(
+    results.plot(
         x='Model',
         y=['F1_Score', 'Accuracy'],
         kind='bar',
@@ -103,9 +103,11 @@ def Final_result(data):
     plt.ylim(0, 1)
     plt.grid(axis='y', linestyle='--', alpha=0.6)
     plt.show()
+# Final_result(Load_Mydata('data-68e11476082f9096032105.csv'))
 
-Final_result(Load_Mydata('data-68e11476082f9096032105.csv'))
 
+data = Load_Mydata('data-68e11476082f9096032105.csv')
+Final_result(data)
 
 
 
