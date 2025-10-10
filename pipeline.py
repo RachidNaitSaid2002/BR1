@@ -1,7 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import LabelEncoder
-import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -69,8 +68,8 @@ def Split_Data(data):
 
 Models = ['RandomForest', 'LogisticRegression']
 def Train_Model(data,Models):
+    Data_of_Models = []
     X_train, X_test, y_train, y_test = Split_Data(data)
-    Data_of_Models = {}
     for model in Models:
         if model == 'RandomForest':
             my_model = RandomForestClassifier(random_state=42)
@@ -80,11 +79,32 @@ def Train_Model(data,Models):
         y_pred = my_model.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
         f1 = f1_score(y_test, y_pred, pos_label='Yes')
-        Data_of_Models[model] = {'Model': model, 'Accuracy': accuracy, 'F1_Score': f1}
-    Cross_table = pd.DataFrame(Data_of_Models).T
-    return Cross_table
-print(Train_Model(Load_Mydata('data-68e11476082f9096032105.csv'),Models))
+        Data_of_Models.append({
+            'Model': model,
+            'Accuracy': accuracy,
+            'F1_Score': f1
+        })
+    return pd.DataFrame(Data_of_Models)
+#print(Train_Model(Load_Mydata('data-68e11476082f9096032105.csv'),Models))
 
+
+
+def Final_result(data):
+    results = Train_Model(data, Models)
+    ax = results.plot(
+        x='Model',
+        y=['F1_Score', 'Accuracy'],
+        kind='bar',
+        title='Model Performance Comparison',
+        rot=0,
+    )
+
+    plt.ylabel('Score')
+    plt.ylim(0, 1)
+    plt.grid(axis='y', linestyle='--', alpha=0.6)
+    plt.show()
+
+Final_result(Load_Mydata('data-68e11476082f9096032105.csv'))
 
 
 

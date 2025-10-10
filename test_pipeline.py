@@ -2,16 +2,19 @@ import pytest
 import pandas as pd
 from pipeline import (
     Load_Mydata,
-    Numerical_Column_TotalChargers,
-    Fix_Missing_Values,
-    Split_Target,
-    Drop_non_important_Columns,
-    Normalized_Columns,
     Encode_Categorical_Columns,
-    Split_Data,
-    Train_Model
 )
 
-@pytest.fixture
+def test_load_data():
+    csv_path = 'Data_For_Test.csv' 
+    loaded = Load_Mydata(csv_path)
+    assert isinstance(loaded, pd.DataFrame)
 
-def sample_data():
+
+def test_encode_categorical_columns():
+    cvs_path = 'Data_For_Test.csv'
+    data = Load_Mydata(cvs_path)
+    X, y = Encode_Categorical_Columns(data)
+    assert X.shape[0] == y.shape[0]
+
+

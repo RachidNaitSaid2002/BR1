@@ -1,0 +1,4 @@
+customerID,gender,tenure,TotalCharges,MonthlyCharges,Churn
+C1,Female,5,100',30.5,yes
+C2,Male,10,,40.5,yes
+C3,Female,30,200',22.0,no
